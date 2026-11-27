@@ -1,0 +1,217 @@
+{
+  "nav": {
+    "home": "Home",
+    "collections": "Collections",
+    "studio": "Design Studio",
+    "portfolio": "Portfolio",
+    "about": "The Designer",
+    "booking": "Book a Consultation",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "language": "Language",
+    "account": "Account"
+  },
+  "common": {
+    "explore": "Explore",
+    "viewAll": "View all",
+    "viewCollection": "View collection",
+    "viewProject": "View project",
+    "readMore": "Read more",
+    "bookConsultation": "Book a consultation",
+    "startDesign": "Start your design",
+    "requestDesign": "Request this design",
+    "from": "From {price}",
+    "fixed": "{price}",
+    "onQuote": "Price on consultation",
+    "leadTime": "{weeks, plural, one {# week} other {# weeks}} to create",
+    "designs": "{count, plural, =0 {No designs} one {# design} other {# designs}}",
+    "illustration": "Illustration — photography to follow",
+    "back": "Back",
+    "previous": "Previous",
+    "next": "Next",
+    "comingSoon": "In development",
+    "loading": "Loading…",
+    "conceptNote": "Shown prices are starting estimates. Every garment is confirmed with a personal quotation."
+  },
+  "home": {
+    "scroll": "Scroll",
+    "featuredCollections": "Featured collections",
+    "featuredDesigns": "Signature designs",
+    "categories": "Dress for every chapter",
+    "portfolio": "From the atelier",
+    "process": "The bespoke process",
+    "testimonials": "Worn and loved",
+    "newsletterTitle": "Letters from the atelier",
+    "newsletterText": "New collections, open appointment dates and stories from the workshop. A few times a season, never more."
+  },
+  "collections": {
+    "title": "Collections",
+    "intro": "Each collection is a starting point. Every piece can be made to your measurements, in your fabric, with your details.",
+    "allCollections": "All collections",
+    "allDesigns": "All designs",
+    "filters": "Filters",
+    "category": "Category",
+    "allCategories": "All",
+    "search": "Search designs",
+    "searchPlaceholder": "Gown, linen, tuxedo…",
+    "sort": "Sort by",
+    "sortOptions": {
+      "featured": "Featured",
+      "newest": "Newest",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "name": "Name"
+    },
+    "apply": "Apply",
+    "clear": "Clear filters",
+    "results": "{count, plural, =0 {No designs found} one {# design} other {# designs}}",
+    "emptyTitle": "Nothing matches yet",
+    "emptyText": "Try another category or a broader search. Anything you imagine can still be made to order.",
+    "inCollection": "In this collection",
+    "related": "You may also like",
+    "details": "Details",
+    "category_label": "Category",
+    "collection_label": "Collection",
+    "customizable": "Fully customisable: fabric, colour, sleeves, neckline and length",
+    "requestNote": "Requests go to the atelier as an enquiry. Online ordering with saved measurements opens with customer accounts.",
+    "leadTimeLabel": "Making time"
+  },
+  "portfolio": {
+    "title": "Portfolio",
+    "intro": "Commissions from sketch to final fitting.",
+    "style": "Style",
+    "allStyles": "All styles",
+    "before": "Before",
+    "after": "After",
+    "beforeAfter": "Before and after",
+    "dragHint": "Drag to compare",
+    "sketches": "Sketches",
+    "process": "In the workshop",
+    "finished": "The finished garment",
+    "story": "The story",
+    "client": "Client",
+    "year": "Year",
+    "emptyTitle": "No projects in this selection",
+    "emptyText": "Clear the filters to see the full portfolio.",
+    "more": "More projects"
+  },
+  "about": {
+    "title": "The Designer",
+    "story": "Brand story",
+    "philosophy": "Design philosophy",
+    "experience": "Experience",
+    "workshop": "The workshop"
+  },
+  "contact": {
+    "title": "Contact",
+    "intro": "Tell us about the garment you have in mind, or ask anything. We answer every message within two working days.",
+    "details": "The atelier",
+    "email": "Email",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "address": "Address",
+    "hours": "Opening hours",
+    "follow": "Follow",
+    "international": "International clients",
+    "map": "Map of the atelier location",
+    "form": {
+      "kind": "Your enquiry",
+      "kinds": {
+        "general": "General question",
+        "custom_order": "Custom order",
+        "international": "International order",
+        "press": "Press and collaborations"
+      },
+      "name": "Full name",
+      "email": "Email",
+      "phone": "Phone (optional)",
+      "country": "Country (optional)",
+      "subject": "Subject (optional)",
+      "message": "Message",
+      "consent": "I agree that the atelier may store these details to answer my enquiry.",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "success": "Thank you. Your message has reached the atelier and we will reply by email.",
+      "required": "Required"
+    }
+  },
+  "booking": {
+    "title": "Book a consultation",
+    "intro": "Meet the designer in the atelier or by video call to discuss your idea, choose fabrics, or take measurements.",
+    "type": "Appointment type",
+    "types": {
+      "consultation": "Design consultation",
+      "measurement": "Measurement session",
+      "fitting": "Fitting"
+    },
+    "mode": "Where",
+    "modes": {
+      "studio": "At the atelier",
+      "video": "Video call"
+    },
+    "date1": "Preferred date",
+    "date2": "Alternative date (optional)",
+    "timeOfDay": "Preferred time",
+    "times": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "any": "Any time"
+    },
+    "message": "Tell us about your occasion or idea (optional)",
+    "submit": "Request appointment",
+    "success": "Your request is in. We will confirm a time by email, usually within one working day.",
+    "how": "How it works",
+    "steps": [
+      "Send your preferred dates.",
+      "We confirm an exact time by email.",
+      "Bring references, or simply your idea."
+    ],
+    "note": "Requests are confirmed personally by the atelier. Live calendar availability arrives with customer accounts."
+  },
+  "studio": {
+    "title": "Design Studio",
+    "intro": "Choose a garment, then shape it: fabric, colour, sleeves, neckline, length and finishing details, with a live preview.",
+    "status": "The interactive studio is being built (Phase 3). Until it opens, start from any design or describe your idea and we will sketch it with you.",
+    "chooseCategory": "What would you like to create?",
+    "alternatives": "Start today"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "submit": "Subscribe",
+    "success": "Thank you — you are on the list."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "explore": "Explore",
+    "atelier": "Atelier",
+    "visit": "Visit"
+  },
+  "errors": {
+    "name_short": "Please enter your full name.",
+    "email_invalid": "Please enter a valid email address.",
+    "message_short": "Please write at least a few words.",
+    "too_long": "This is too long.",
+    "consent_required": "Please confirm so we can reply.",
+    "date_invalid": "Please choose a date.",
+    "date_past": "Please choose a future date.",
+    "rate_limited": "Too many attempts. Please try again in an hour.",
+    "server_error": "Something went wrong on our side. Please try again, or email us directly.",
+    "notFoundTitle": "This page has moved, or never existed",
+    "notFoundText": "The collection, design or project you were looking for isn't here.",
+    "notFoundCta": "Return home",
+    "genericTitle": "Something went wrong",
+    "retry": "Try again"
+  },
+  "styles": {
+    "minimal": "Minimal",
+    "romantic": "Romantic",
+    "tailored": "Tailored",
+    "avant-garde": "Avant-garde",
+    "heritage": "Heritage",
+    "contemporary": "Contemporary",
+    "evening": "Evening"
+  }
+}

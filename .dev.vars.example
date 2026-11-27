@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local development (never commit .dev.vars).
+EMAIL_PROVIDER=console
+RESEND_API_KEY=
+EMAIL_FROM=
+NOTIFY_EMAIL=
+RATE_LIMIT_SALT=change-me-to-a-random-string
