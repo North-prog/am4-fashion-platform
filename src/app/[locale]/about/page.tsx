@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/server/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { tr } from "@/lib/i18n-utils";
@@ -10,7 +11,7 @@ import { Reveal } from "@/components/brand/reveal";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const s = await getSettings();
-  return { title: tr(s.designer.name, locale), description: tr(s.designer.title, locale) };
+  return pageMeta(locale, "/about", { title: tr(s.designer.name, locale), description: tr(s.designer.title, locale) });
 }
 
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {

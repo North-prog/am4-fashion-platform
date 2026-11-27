@@ -22,7 +22,8 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
 
   // Contact prefilled from design
   await p.goto(B + '/en/designs/linen-hours-wrap-dress', { waitUntil: 'networkidle' });
-  await p.click('text=Request this design');
+  ok(await p.locator('a', { hasText: 'Customise in the studio' }).getAttribute('href') === '/en/studio?model=linen-hours-wrap-dress', 'design page links to the studio');
+  await p.click('text=Ask a question about this design');
   await p.waitForURL(/contact\?kind=custom_order/);
   await p.waitForLoadState('networkidle');
   ok(await p.inputValue('#subject') === 'Linen Wrap Dress', 'request-this-design prefills subject');

@@ -53,3 +53,48 @@ export type SiteSettingsData = {
   commerce: { currency: string; units: "metric" | "imperial"; shipsInternationally: boolean };
   seo: { title: Localized; description: Localized };
 };
+
+/* ---------- Phase 2+ ---------- */
+
+export type PricingConfig = {
+  currency: string;
+  /** Added per point of complexity added by options (minor units). */
+  laborPerComplexity: number;
+  /** Multiplier applied to the subtotal for rush orders, e.g. 1.3 = +30%. */
+  rushMultiplier: number;
+  /** Lead-time factor for rush orders, e.g. 0.6. */
+  rushTimeFactor: number;
+  /** Extra weeks per complexity point above 3. */
+  weeksPerExtraComplexity: number;
+  depositPercent: number;
+  /** Fabric waste allowance, e.g. 0.1 = +10% metres. */
+  fabricAllowance: number;
+};
+
+export type Address = { name: string; line1: string; line2?: string; city: string; region?: string; postalCode?: string; country: string; phone?: string };
+
+export type PriceLine = { key: string; label: Localized; amount: number; detail?: string };
+export type PriceEstimate = {
+  currency: string;
+  lines: PriceLine[];
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  total: number;
+  deposit: number;
+  weeks: number;
+  /** True when the model is "price on consultation": the figure is indicative only. */
+  indicative: boolean;
+};
+
+export type DesignSnapshot = {
+  modelId: string;
+  modelName: Localized;
+  silhouette: string;
+  fabric?: { id: string; name: Localized; material: string; pattern: string; pricePerMeter: number };
+  color?: { id: string; name: Localized; hex: string };
+  selections: { groupKey: string; groupName: Localized; optionKey: string; optionName: Localized; previewSlot?: string | null; previewValue?: string | null }[];
+  notes?: string;
+};
+
+export type MeasurementSnapshot = { profileId?: string; name: string; unitSystem: "metric" | "imperial"; values: Record<string, number>; labels: Record<string, Localized> };

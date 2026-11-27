@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
+import { siteUrl } from "@/lib/site-url";
 import { listCollections, listModels, listPortfolio } from "@/server/services/content";
 
 export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const base = (process.env.SITE_URL || "http://localhost:3000").replace(/\/$/, "");
+  const base = siteUrl();
   const [collections, models, projects] = await Promise.all([listCollections(), listModels(), listPortfolio()]);
   const paths = [
     "", "/collections", "/portfolio", "/about", "/contact", "/booking", "/studio",

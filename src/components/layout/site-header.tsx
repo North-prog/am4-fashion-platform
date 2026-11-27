@@ -14,7 +14,7 @@ export const NAV_ITEMS = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-export function SiteHeader({ brandName, monogram, logoUrl }: { brandName: string; monogram: string; logoUrl?: string }) {
+export function SiteHeader({ brandName, monogram, logoUrl, account }: { brandName: string; monogram: string; logoUrl?: string; account: "guest" | "customer" | "staff" }) {
   const t = useTranslations("nav");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -45,11 +45,11 @@ export function SiteHeader({ brandName, monogram, logoUrl }: { brandName: string
         <div className="container-x flex h-18 items-center justify-between gap-6 py-4">
           <Logo name={brandName} monogram={monogram} logoUrl={logoUrl} />
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
+            <ul className="flex items-center gap-5 xl:gap-8">
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`link-underline text-[0.72rem] uppercase tracking-[0.2em] rtl:tracking-normal rtl:text-sm pb-1 ${isActive(item.href) ? "bg-[length:100%_1px]" : ""}`}>
+                    className={`link-underline whitespace-nowrap text-[0.72rem] uppercase tracking-[0.2em] rtl:tracking-normal rtl:text-sm pb-1 ${isActive(item.href) ? "bg-[length:100%_1px]" : ""}`}>
                     {t(item.key)}
                   </Link>
                 </li>
@@ -58,7 +58,10 @@ export function SiteHeader({ brandName, monogram, logoUrl }: { brandName: string
           </nav>
           <div className="flex items-center gap-4">
             <LanguageSwitcher className="hidden sm:flex" />
-            <Link href="/booking" className="btn btn-outline hidden min-h-10 px-5 md:inline-flex">{t("booking")}</Link>
+            <Link href={account === "guest" ? "/login" : account === "staff" ? "/admin" : "/account"} className="link-underline hidden whitespace-nowrap text-[0.72rem] uppercase tracking-[0.2em] rtl:tracking-normal rtl:text-sm sm:inline">
+              {account === "guest" ? t("signIn") : account === "staff" ? t("admin") : t("account")}
+            </Link>
+            <Link href="/booking" className="btn btn-outline hidden min-h-10 whitespace-nowrap px-5 md:inline-flex">{t("booking")}</Link>
             <button type="button" className="relative grid h-10 w-10 place-items-center lg:hidden" aria-expanded={open} aria-controls="mobile-menu"
               aria-label={open ? t("close") : t("menu")} onClick={() => setOpen((v) => !v)}>
               <span className={`absolute h-px w-6 bg-ink transition-transform duration-500 ${open ? "rotate-45" : "-translate-y-1"}`} />
@@ -70,7 +73,8 @@ export function SiteHeader({ brandName, monogram, logoUrl }: { brandName: string
       <div id="mobile-menu" hidden={!open} className="fixed inset-0 z-40 bg-paper pt-24 lg:hidden">
         <nav aria-label="Mobile" className="container-x flex h-full flex-col justify-between pb-10">
           <ul className="flex flex-col gap-2">
-            {[{ href: "/", key: "home" } as const, ...NAV_ITEMS, { href: "/booking", key: "booking" } as const].map((item, i) => (
+            {[{ href: "/", key: "home" } as const, ...NAV_ITEMS, { href: "/booking", key: "booking" } as const,
+              account === "guest" ? { href: "/login", key: "signIn" } as const : { href: "/account", key: "account" } as const].map((item, i) => (
               <li key={item.href} className="animate-rise border-b border-line" style={{ animationDelay: `${i * 60}ms` }}>
                 <Link href={item.href} className="display block py-4 text-4xl" aria-current={item.href !== "/" && isActive(item.href) ? "page" : undefined}>
                   {t(item.key)}

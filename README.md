@@ -30,6 +30,8 @@ nothing relies on a long-running Node server, the filesystem, or `sharp`.
 | Deploy command | `npx opennextjs-cloudflare deploy` |
 | Build output | `.open-next/` (worker: `.open-next/worker.js`, static assets: `.open-next/assets`) |
 | Runtime config | `wrangler.jsonc` |
+| Worker name | `am4` |
+| Production URL | https://am4.northprog.workers.dev |
 | Database | Cloudflare D1, binding `DB` |
 | Node version (build) | 20 or newer (22 recommended) |
 
@@ -72,6 +74,7 @@ npm run typecheck        # TypeScript
 npm test                 # unit tests (validation, theme, i18n, money formatting)
 npm run preview          # in one terminal
 npm run test:e2e         # in another: browser checks of every page, form, filter and the mobile menu
+npm run test:flow        # full order flow (needs ADMIN_EMAILS=owner@example.test in .dev.vars; local data only)
 ```
 
 The end-to-end script needs Playwright's Chromium (`npx playwright install chromium` once).
@@ -93,18 +96,15 @@ The script initializes the `main` branch, stages the project, creates the initia
 
 ## 4. Deploy AM4 to Cloudflare Workers (step by step)
 
-> **Before the first public deployment:** create the D1 database and replace the placeholder `database_id` in `wrangler.jsonc`. Also replace contact details, business location and hours, designer biography, social links, and sample portfolio content in `scripts/seed-data.mjs` before running the remote seed. The brand name is already set to **AM4**.
+> **Production Worker:** `am4`, served at https://am4.northprog.workers.dev. The D1 database `am4-fashion-db` already exists and its id is set in `wrangler.jsonc`; do not recreate it.
+>
+> **Before the first public deployment:** replace contact details, business location and hours, designer biography, social links, and sample portfolio content in `scripts/seed-data.mjs` before running the remote seed. The brand name is already set to **AM4**.
 
-### 4.1 Create the database (once)
+### 4.1 Database
 
-```bash
-npx wrangler login
-npx wrangler d1 create am4-fashion-db
-```
-
-Copy the printed `database_id` into `wrangler.jsonc` → `d1_databases[0].database_id`
-(replace `00000000-0000-0000-0000-000000000000`). Then apply the schema and, if you want the
-demo content, the seed:
+The production database `am4-fashion-db` is already created and bound as `DB` in `wrangler.jsonc`.
+(For a brand-new environment you would run `npx wrangler d1 create <name>` and put the printed id in
+`d1_databases[0].database_id`.) Apply the schema and, if you want the demo content, the seed:
 
 ```bash
 npm run db:migrate:remote
@@ -113,8 +113,17 @@ npm run db:seed:remote      # optional demo content; skip for an empty site
 
 ### 4.2 Set variables and secrets
 
-In `wrangler.jsonc` → `vars`, set `SITE_URL` to your real domain (e.g. `https://am4.example`).
-Then add secrets:
+`SITE_URL` in `wrangler.jsonc` → `vars` is set to `https://am4.northprog.workers.dev`. It drives canonical
+links, hreflang, Open Graph URLs, `sitemap.xml` and `robots.txt`. If you add a custom domain, change it there.
+Locally, `.dev.vars` sets `SITE_URL=http://localhost:8787` so development links stay local.
+
+Then add secrets (they are stored on the `am4` Worker):
+
+**Owner account.** In Cloudflare → Workers & Pages → **am4** → Settings → Variables, add a text variable
+`ADMIN_EMAILS` with your email address. Then register on the site with that address: it becomes the owner
+(super admin). This only works while no administrator exists, so do it right after deploying. Further staff
+and admins are promoted in **Admin → Customers**. `wrangler.jsonc` has `keep_vars: true`, so variables added in
+the dashboard survive deploys.
 
 ```bash
 npx wrangler secret put RATE_LIMIT_SALT      # any long random string
@@ -127,20 +136,23 @@ All variables are documented in [`.env.example`](.env.example).
 
 ### 4.3a Deploy from GitHub (recommended: automatic deploys)
 
-1. Push this project to a GitHub repository (with the `database_id` filled in).
-2. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Import a repository** → pick the repo.
+1. The code lives in `North-prog/am4-fashion-platform`.
+2. Cloudflare Dashboard → **Workers & Pages** → **am4** → **Settings → Build** → connect the repository
+   (or **Create** → **Import a repository** for a new Worker).
 3. Build settings:
-   * **Project name:** `am4-fashion-platform` (must match `name` in `wrangler.jsonc`)
+   * **Worker / project name:** `am4` (must match `name` in `wrangler.jsonc`, otherwise the build fails)
    * **Build command:** `npx opennextjs-cloudflare build`
    * **Deploy command:** `npx opennextjs-cloudflare deploy`
    * **Root directory:** `/`
    * Build variable: `NODE_VERSION` = `22` (optional, recommended)
 4. Save and deploy. Every push to the production branch deploys; other branches get preview URLs
    (set **Non-production branch deploy command** to `npx opennextjs-cloudflare upload`).
-5. **Settings → Domains & Routes** → add your custom domain.
+5. Optional: **Settings → Domains & Routes** → add a custom domain, then update `SITE_URL`.
 
-Database migrations are not run by the build. When a future update adds a migration, run
-`npm run db:migrate:remote` from your computer before (or right after) pushing.
+Database migrations are not run by the build. When an update adds a migration, run
+`npm run db:migrate:remote` from your computer **before** pushing. Migrations only add tables, columns and
+reference rows (`INSERT OR IGNORE`); they never delete or overwrite existing data. This release adds
+`0001_accounts_studio_orders` and `0002_reference_data`.
 
 ### 4.3b Deploy from your computer
 
@@ -150,9 +162,11 @@ npm run deploy        # = opennextjs-cloudflare build && opennextjs-cloudflare d
 
 ### 4.4 Check the deployment
 
-* `https://<your-domain>/api/health` → `{"ok":true,"db":"ok"}`
-* `https://<your-domain>/en` and `/fa` render the site
-* Submit the contact form; the message appears in D1:
+* https://am4.northprog.workers.dev/api/health → `{"ok":true,"db":"ok"}`
+* https://am4.northprog.workers.dev/en and `/fa` render the site
+* https://am4.northprog.workers.dev/sitemap.xml lists `https://am4.northprog.workers.dev/...` URLs
+* Register with the `ADMIN_EMAILS` address and open `/en/admin`
+* Submit the contact form; the message appears in D1 (and in Admin → Inbox):
   `npx wrangler d1 execute DB --remote --command "select name, email, kind, created_at from contact_messages order by created_at desc limit 5"`
 
 ---
@@ -165,8 +179,9 @@ npm run deploy        # = opennextjs-cloudflare build && opennextjs-cloudflare d
 | Cloudflare D1 | All content and form submissions | Yes | `wrangler d1 create`, then `database_id` in `wrangler.jsonc` |
 | Resend (or another email API) | Emailing staff when a contact or booking request arrives | No. Without it, requests are still saved and notifications are written to the Worker logs | `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM` |
 | OpenStreetMap embed | Map on the contact page | No key needed | Coordinates in site settings (`contact.map`) |
-| Cloudflare R2 | Photo and file uploads | Not yet (Phase 2/4) | Will be added with the admin dashboard |
-| Payment gateway, AI provider, shipping | Phases 5–6 | Not yet | Adapter interfaces planned; see architecture doc |
+| Cloudflare R2 | Large file storage | No. Uploads (1.5 MB max) are stored in D1 | Optional later |
+| Online payment gateway | Card checkout | No. Manual payments (transfer / card-to-card / cash) work today | Implement `OnlinePaymentProvider` in `src/server/providers/payments.ts` |
+| AI provider | Design assistant, AI sizing, virtual try-on | No. Not shown in the UI | Implement `AiProvider` in `src/server/providers/ai.ts` |
 
 ---
 

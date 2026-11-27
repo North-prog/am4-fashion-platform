@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/server/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { tr } from "@/lib/i18n-utils";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const c = await getCollection(slug);
   if (!c) return {};
-  return { title: tr(c.title, locale), description: tr(c.subtitle, locale) || tr(c.description, locale) };
+  return pageMeta(locale, `/collections/${slug}`, { title: tr(c.title, locale), description: tr(c.subtitle, locale) || tr(c.description, locale) });
 }
 
 export default async function CollectionPage({ params }: Props) {

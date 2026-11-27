@@ -1,6 +1,10 @@
 # Copy to .dev.vars for local development (never commit .dev.vars).
+# Values here override wrangler.jsonc "vars" when running locally.
+SITE_URL=http://localhost:8787
 EMAIL_PROVIDER=console
 RESEND_API_KEY=
 EMAIL_FROM=
 NOTIFY_EMAIL=
 RATE_LIMIT_SALT=change-me-to-a-random-string
+# Comma-separated emails that become the owner (super admin) when they register, only while no admin exists yet.
+ADMIN_EMAILS=

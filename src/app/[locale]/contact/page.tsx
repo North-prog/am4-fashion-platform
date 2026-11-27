@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/server/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { tr } from "@/lib/i18n-utils";
 import { getModel, getSettings } from "@/server/services/content";
@@ -8,7 +9,7 @@ import { ContactForm } from "@/components/forms/contact-form";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  return { title: t("title"), description: t("intro") };
+  return pageMeta(locale, "/contact", { title: t("title"), description: t("intro") });
 }
 
 export default async function ContactPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ kind?: string; design?: string }> }) {

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMeta } from "@/server/seo";
 import { Link } from "@/i18n/navigation";
 import { tr } from "@/lib/i18n-utils";
 import type { HomeContent } from "@/lib/content-types";
@@ -11,6 +13,11 @@ import { SectionHeading } from "@/components/brand/section-heading";
 import { CollectionCard } from "@/components/catalog/collection-card";
 import { ModelCard } from "@/components/catalog/model-card";
 import { ProjectCard } from "@/components/portfolio/project-card";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta(locale, "");
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

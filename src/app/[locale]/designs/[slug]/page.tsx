@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/server/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { tr } from "@/lib/i18n-utils";
@@ -7,6 +8,11 @@ import { getModel, listCategories, listCollections, relatedModels } from "@/serv
 import { Gallery } from "@/components/catalog/gallery";
 import { ModelCard } from "@/components/catalog/model-card";
 import { Price } from "@/components/catalog/price";
+import { FavoriteButton } from "@/components/account/favorite-button";
+import { getCurrentUser } from "@/server/auth/session";
+import { isFavorite } from "@/server/services/account";
+import { approvedReviews } from "@/server/services/reviews";
+import { formatDate } from "@/components/account/ui";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -14,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const m = await getModel(slug);
   if (!m) return {};
-  return { title: tr(m.name, locale), description: tr(m.summary, locale) };
+  return pageMeta(locale, `/designs/${slug}`, { title: tr(m.name, locale), description: tr(m.summary, locale) });
 }
 
 export default async function DesignPage({ params }: Props) {
@@ -28,6 +34,9 @@ export default async function DesignPage({ params }: Props) {
   const collection = collections.find((c) => c.id === model.collectionId);
   const catName = (id: string) => tr(categories.find((c) => c.id === id)?.name, locale);
   const requestHref = { pathname: "/contact", query: { kind: "custom_order", design: model.slug } } as const;
+  const user = await getCurrentUser();
+  const [fav, reviews] = await Promise.all([user ? isFavorite(user.id, model.id) : false, approvedReviews(model.id)]);
+  const avg = reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0;
 
   return (
     <>
@@ -63,13 +72,37 @@ export default async function DesignPage({ params }: Props) {
             {model.isCustomizable && <p className="mt-8 border-s-2 border-accent ps-4 text-sm">{t("collections.customizable")}</p>}
 
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <Link href={requestHref} className="btn btn-solid flex-1">{t("common.requestDesign")}</Link>
+              {model.isCustomizable
+                ? <Link href={{ pathname: "/studio", query: { model: model.slug } }} className="btn btn-solid flex-1">{t("common.customize")}</Link>
+                : <Link href={requestHref} className="btn btn-solid flex-1">{t("common.requestDesign")}</Link>}
               <Link href="/booking" className="btn btn-outline flex-1">{t("common.bookConsultation")}</Link>
             </div>
-            <p className="mt-4 text-xs text-muted">{t("collections.requestNote")}</p>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
+              <FavoriteButton modelId={model.id} slug={model.slug} initial={fav} signedIn={!!user} />
+              {model.isCustomizable && <Link href={requestHref} className="link-underline text-sm text-muted">{t("common.askQuestion")}</Link>}
+            </div>
+            {reviews.length > 0 && <p className="mt-6 text-sm"><span aria-hidden className="text-accent">{"★".repeat(Math.round(avg))}</span> {t("reviews.summary", { avg: avg.toFixed(1), count: reviews.length })}</p>}
           </div>
         </div>
       </section>
+
+      {reviews.length > 0 && (
+        <section className="border-t border-line py-20" aria-labelledby="reviews">
+          <div className="container-x">
+            <h2 id="reviews" className="display mb-10 text-4xl md:text-5xl">{t("reviews.title")}</h2>
+            <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {reviews.map((r) => (
+                <li key={r.id} className="border border-line p-6">
+                  <p aria-label={t("reviews.rating", { rating: r.rating })} className="text-accent">{"★".repeat(r.rating)}<span className="text-line">{"★".repeat(5 - r.rating)}</span></p>
+                  {r.title && <p className="display mt-3 text-2xl" dir="auto">{r.title}</p>}
+                  <p className="mt-3 text-sm text-muted" dir="auto">{r.body}</p>
+                  <p className="mt-4 text-xs text-muted">{r.authorName} · {formatDate(r.createdAt, locale)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="border-t border-line py-20">

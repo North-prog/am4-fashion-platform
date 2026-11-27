@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMeta } from "@/server/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { tr } from "@/lib/i18n-utils";
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const p = await getProject(slug);
   if (!p) return {};
-  return { title: tr(p.title, locale), description: tr(p.summary, locale) };
+  return pageMeta(locale, `/portfolio/${slug}`, { title: tr(p.title, locale), description: tr(p.summary, locale) });
 }
 
 export default async function ProjectPage({ params }: Props) {

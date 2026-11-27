@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/server/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { tr } from "@/lib/i18n-utils";
@@ -13,7 +14,7 @@ type Search = { category?: string; style?: string };
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "portfolio" });
-  return { title: t("title"), description: t("intro") };
+  return pageMeta(locale, "/portfolio", { title: t("title"), description: t("intro") });
 }
 
 const chip = (active: boolean) =>
