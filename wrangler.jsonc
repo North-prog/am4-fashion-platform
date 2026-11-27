@@ -14,7 +14,7 @@
       "binding": "DB",
       "database_name": "am4-fashion-db",
       // Replace with the id printed by `npx wrangler d1 create am4-fashion-db`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d899de2b-b511-4d1e-9796-8653e5664b61",
       "migrations_dir": "drizzle/migrations"
     }
   ],
