@@ -41,7 +41,7 @@ export function SiteHeader({ brandName, monogram, logoUrl, account }: { brandNam
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper">
         {t("skip")}
       </a>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-paper/90 backdrop-blur-md border-b border-line" : "bg-transparent border-b border-transparent"}`}>
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled || open ? "bg-paper/92 backdrop-blur-lg border-b border-line shadow-sm" : "bg-transparent/80 backdrop-blur-sm border-b border-transparent"}`}>
         <div className="container-x flex h-18 items-center justify-between gap-6 py-4">
           <Logo name={brandName} monogram={monogram} logoUrl={logoUrl} />
           <nav aria-label="Primary" className="hidden lg:block">

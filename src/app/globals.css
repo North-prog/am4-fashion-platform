@@ -37,6 +37,11 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* Subtle decorative texture for depth on the paper background */
+    background-image:
+      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--color-accent) 12%, transparent) 0%, transparent 55%),
+      radial-gradient(circle at 10% 90%, color-mix(in srgb, var(--color-ink) 6%, transparent) 0%, transparent 45%);
+    background-attachment: fixed;
   }
   ::selection { background: var(--color-ink); color: var(--color-paper); }
   :focus-visible { outline: 1.5px solid var(--color-ink); outline-offset: 3px; }
@@ -69,6 +74,9 @@
   .btn-light { border: 1px solid currentColor; color: var(--color-paper); }
   .btn-light:hover { background: var(--color-paper); color: var(--color-ink); }
   .btn[disabled] { opacity: 0.5; pointer-events: none; }
+  .btn-solid { transform: translateY(0); }
+  .btn-solid:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -6px color-mix(in srgb, var(--color-ink) 18%, transparent); }
+  .btn-outline:hover { transform: translateY(-2px); }
 
   .link-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-repeat: no-repeat;
     background-position: 0 100%; transition: background-size 400ms var(--ease-couture); }
@@ -86,7 +94,20 @@
   .reveal { opacity: 0; transform: translateY(24px); transition: opacity 1100ms var(--ease-couture), transform 1100ms var(--ease-couture); }
   .reveal.is-visible { opacity: 1; transform: none; }
   .no-js .reveal { opacity: 1; transform: none; }
-}
+
+  /* Refined card treatment: subtle border + soft shadow on hover */
+  .card { position: relative; border: 1px solid var(--color-line); transition: border-color 400ms var(--ease-couture), box-shadow 400ms var(--ease-couture), transform 400ms var(--ease-couture); }
+  .card:hover { border-color: var(--color-accent); box-shadow: 0 20px 40px -12px color-mix(in srgb, var(--color-ink) 12%, transparent); transform: translateY(-4px); }
+
+  /* Soft image overlay for hero / editorial sections to improve text contrast */
+  .image-overlay::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in srgb, var(--color-ink) 35%, transparent), transparent 60%); pointer-events: none; }
+
+  /* Elegant section divider */
+  .section-divider { height: 1px; background: linear-gradient(90deg, transparent, var(--color-line), transparent); border: none; margin: 3rem 0; }
+  [dir="rtl"] .section-divider { margin: 3rem 0; }
+
+  /* Subtle glass panel for floating content blocks */
+  .glass { background: color-mix(in srgb, var(--color-surface) 70%, transparent); border: 1px solid color-mix(in srgb, var(--color-line) 50%, transparent); backdrop-filter: blur(12px); }
 
 @keyframes slow-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }

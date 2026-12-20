@@ -53,7 +53,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                 <Link href="/booking" className="btn btn-outline">{t("common.bookConsultation")}</Link>
               </div>
             </div>
-            <div className="relative lg:col-span-6 lg:col-start-7 xl:col-span-6 xl:col-start-7">
+            <div className="relative lg:col-span-6 lg:col-start-7 xl:col-span-6 xl:col-start-7 image-overlay">
               <div className="grid grid-cols-12 gap-4">
                 <EditorialImage media={content.hero.image} locale={locale} priority className="col-span-12 aspect-[4/5] sm:col-span-8 lg:aspect-[3/4]" imgClassName="animate-slow-zoom" />
                 {content.hero.secondaryImage && (
@@ -78,6 +78,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Reveal>
         </section>
       )}
+      <hr className="section-divider" />
 
       {/* Featured collections */}
       {collections.length > 0 && (
@@ -87,7 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               action={<Link href="/collections" className="eyebrow !text-ink link-underline pb-1">{t("common.viewAll")}</Link>} />
             <div className="grid gap-x-8 gap-y-16 md:grid-cols-12">
               {collections.slice(0, 3).map((c, i) => (
-                <Reveal key={c.id} delay={i * 120} className={i === 0 ? "md:col-span-7" : i === 1 ? "md:col-span-5 md:mt-40" : "md:col-span-6 md:col-start-4"}>
+                <Reveal key={c.id} delay={i * 120} className={`card ${i === 0 ? "md:col-span-7" : i === 1 ? "md:col-span-5 md:mt-40" : "md:col-span-6 md:col-start-4"}`}>
                   <CollectionCard collection={c} locale={locale} aspect={i === 0 ? "aspect-[4/5]" : i === 1 ? "aspect-[3/4]" : "aspect-[16/10]"} cta={t("common.viewCollection")} />
                 </Reveal>
               ))}
@@ -107,7 +108,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <ul className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-6 md:mx-0 md:grid md:grid-cols-2 md:gap-8 md:overflow-visible md:px-0 lg:grid-cols-4">
               {models.map((m, i) => (
                 <li key={m.id} className="w-[72vw] shrink-0 snap-start sm:w-[44vw] md:w-auto">
-                  <Reveal delay={(i % 4) * 100}><ModelCard model={m} locale={locale} categoryName={catName(m.categoryId)} /></Reveal>
+                  <Reveal delay={(i % 4) * 100} className="card"><ModelCard model={m} locale={locale} categoryName={catName(m.categoryId)} /></Reveal>
                 </li>
               ))}
             </ul>
@@ -115,6 +116,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+      <hr className="section-divider" />
 
       {/* Designer */}
       {content && (
@@ -133,6 +135,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+      <hr className="section-divider" />
 
       {/* Categories */}
       {topCategories.length > 0 && (
@@ -154,6 +157,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+      <hr className="section-divider" />
 
       {/* Portfolio */}
       {projects.length > 0 && (
@@ -163,7 +167,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               action={<Link href="/portfolio" className="eyebrow !text-paper link-underline pb-1">{t("common.viewAll")}</Link>} />
             <div className="grid gap-10 md:grid-cols-3">
               {projects.map((p, i) => (
-                <Reveal key={p.id} delay={i * 120} className={i === 1 ? "md:mt-24" : ""}>
+                <Reveal key={p.id} delay={i * 120} className={`card ${i === 1 ? "md:mt-24" : ""}`}>
                   <ProjectCard project={p} locale={locale} categoryName={catName(p.categoryId)} />
                 </Reveal>
               ))}
@@ -171,6 +175,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+      <hr className="section-divider" />
 
       {/* Process */}
       {content && content.process.steps.length > 0 && (
@@ -210,6 +215,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
+      <hr className="section-divider" />
 
       {/* CTA */}
       {content && (
